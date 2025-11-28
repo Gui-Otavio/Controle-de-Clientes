@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Renato e Renildo Cabeleireiros - Agenda</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topbar">
+      <h1>Renato e Renildo Cabeleireiros</h1>
+  </header>
+
+  <main class="layout">
+
+      <section class="card full">
+        <div class="tabs">
+          <button id="tab-cadastro" class="tab active">Cadastro</button>
+          <button id="tab-consulta" class="tab">Consulta</button>
+        </div>
+
+        <!-- Cadastro -->
+        <div id="pane-cadastro" class="pane">
+
+          <label>Título (opcional)</label>
+          <input id="titulo" type="text" placeholder="Ex: Agendamento do dia">
+
+          <label>Nome do Cliente *</label>
+          <input id="nome" type="text" placeholder="Nome completo">
+
+          <label>Número</label>
+          <input id="numero" type="text" placeholder="(11) 9xxxx-xxxx">
+
+          <label>Data do Corte *</label>
+          <input id="dataCorte" type="date">
+
+          <label>Horário do Corte *</label>
+          <input id="horaCorte" type="time">
+
+          <label>Descrição do Serviço</label>
+          <textarea id="descricao" placeholder="Ex: Corte degradê, barba"></textarea>
+
+          <label>Valor do Serviço (R$)</label>
+          <input id="valor" type="number" step="0.01" placeholder="Ex: 25.00">
+
+          <div class="actions">
+            <button id="salvarBtn">Salvar Cadastro</button>
+            <button id="limparBtn" class="ghost">Limpar</button>
+          </div>
+
+          <p class="note">Campos com * são obrigatórios.</p>
+        </div>
+
+        <!-- Consulta -->
+        <div id="pane-consulta" class="pane hidden">
+          <div class="tools">
+            <input id="search" placeholder="Buscar por nome ou telefone..." />
+            <button id="refreshBtn" class="ghost">Atualizar</button>
+          </div>
+
+          <div id="lista" class="list"></div>
+        </div>
+      </section>
+
+  </main>
+
+  <footer class="footer">
+    Renato e Renildo Cabeleireiros - Agenda do Salão
+  </footer>
+
+  <script src="aplicacao.js"></script>
+</body>
+</html>

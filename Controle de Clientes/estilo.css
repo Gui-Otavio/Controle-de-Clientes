@@ -1,0 +1,275 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#2b7cff;
+  --muted:#6b7280;
+  --danger:#8b8f98;
+  --ok:#dff6e1;
+  --ok-border:#2ea44f;
+  --late:#e6e6e6;
+  --radius:12px;
+  --gap:12px;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#0f1724;
+  -webkit-font-smoothing:antialiased;
+}
+
+/*Barra superior*/
+.topbar{
+  padding:20px 28px;
+  background:linear-gradient(90deg,var(--accent),#6ea8ff);
+  color:white;
+  text-align:center;
+}
+.topbar h1{
+  margin:0;
+  font-size:1.6rem;
+}
+
+/*Layout geral*/
+.layout{
+  max-width:950px;
+  margin:22px auto;
+  padding:0 16px;
+}
+
+.card.full{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(12,18,30,0.06);
+}
+
+/*Abas superiores - cadastro e consulta*/
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+
+.tab{
+  padding:10px 14px;
+  border-radius:10px;
+  background:#f1f5f9;
+  border:1px solid transparent;
+  cursor:pointer;
+  font-weight:700;
+  color:#0b1220;
+}
+
+.tab.active{
+  background:linear-gradient(180deg,#ffffff,#eaf4ff);
+  border:1px solid rgba(43,124,255,0.12);
+  color:var(--accent)
+}
+
+/*Formulário*/
+label{
+  display:block;
+  margin-top:10px;
+  font-weight:600;
+  color:#111827;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="time"],
+textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #e6eef6;
+  background:#fff;
+  font-size:15px;
+  margin-top:6px;
+}
+
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
+button{
+  background:var(--accent);
+  color:white;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button.ghost{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(43,124,255,0.15);
+}
+
+.note{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/*Área da consulta*/
+.tools{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.tools input{
+  flex:1;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #e6eef6;
+}
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-height:440px;
+  overflow:auto;
+  padding-right:6px;
+}
+
+/*Cartão de cliente*/
+.client{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #eef2ff;
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  transition:all .18s ease;
+}
+
+.client .left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+
+/*Avatar com a letra do nome*/
+.avatar{
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  background:#eef6ff;
+  color:var(--accent);
+  flex-shrink:0;
+  font-size:18px;
+}
+
+/*Área de texto do cartão*/
+.meta{
+  min-width:0;
+}
+
+.meta .name{
+  font-weight:800;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.meta .sub{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.price{
+  font-weight:800;
+  color:#0b8a3e;
+  min-width:90px;
+  text-align:right;
+}
+
+/*Concluído*/
+.client.concluded{
+  background:linear-gradient(90deg,var(--ok),#f7fff7);
+  border:1px solid rgba(46,164,79,0.12);
+}
+
+.client.concluded .avatar{
+  background:#dff6e1;
+  color:var(--ok-border);
+}
+
+.client.concluded .meta .name::before{
+  content:"✓ ";
+  color:var(--ok-border);
+  font-weight:900;
+  margin-right:6px;
+}
+
+/*Atrasado*/
+.client.late{
+  background:var(--late);
+  border:1px solid #ddd;
+  color:#8b8f98;
+}
+
+.client.late .meta .name{
+  text-decoration: line-through;
+  color:#8b8f98;
+}
+
+.client.late .price{
+  color:#8b8f98;
+}
+
+/*Botões pequenos*/
+.btn-sm{
+  padding:7px 10px;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.btn-complete{
+  background:#2ea44f;
+  color:white;
+}
+
+.btn-delete{
+  background:#e14b4b;
+  color:white;
+}
+
+/*Rodapé*/
+.footer{
+  max-width:950px;
+  margin:20px auto;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
